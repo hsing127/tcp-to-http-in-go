@@ -1,15 +1,15 @@
 package main
 
 import (
-	"net"
-	"os"
 	"bufio"
 	"fmt"
+	"net"
+	"os"
 )
 
 func main() {
 	addr, err := net.ResolveUDPAddr("udp", "localhost:42069")
-	if err != nil{
+	if err != nil {
 		return
 	}
 
@@ -30,7 +30,7 @@ func main() {
 		}
 
 		if _, err := dial.Write([]byte(string)); err != nil {
-			fmt.Printf("write error :v", err)
+			fmt.Printf("write error %v", err)
 		}
 	}
 }

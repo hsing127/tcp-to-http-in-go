@@ -69,11 +69,11 @@ func (r *Request) hasBody() bool{
 func (r *Request) parse(data []byte) (int, error) {
 
 	read := 0
-outer:
+dance:
 	for {
 		currentData := data[read:]
 		if len(currentData) == 0 {
-			break outer
+			break dance
 		}
 		switch r.state {
 		case StateError:
@@ -86,7 +86,7 @@ outer:
 			}
 
 			if n == 0 {
-				break outer
+				break dance
 			}
 
 			r.RequestLine = *rl
@@ -100,7 +100,7 @@ outer:
 			}
 
 			if n == 0 {
-				break outer
+				break dance
 			}
 
 			read += n
@@ -129,7 +129,7 @@ outer:
 				r.state = StateDone
 			}
 		case StateDone:
-			break outer
+			break dance
 		default:
 			panic("somehow we have programmed poorly")
 		}
